@@ -32,7 +32,7 @@
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             padding-top: 50px;
             box-sizing: border-box;
@@ -40,8 +40,9 @@
         .container {
             text-align: center;
             width: 100%;
-            max-width: 400px; /* Ensure the container doesn't get too wide */
-            padding: 0 20px; /* Add some padding for small screens */
+            max-width: 440px; /* Preserve the original 400px content width */
+            padding: 0 20px;
+            box-sizing: border-box;
         }
         .profile-pic {
             width: 150px;
@@ -71,9 +72,10 @@
         }
         .links a {
             display: block;
-            padding: 15px 30px; /* Adjusted padding for smaller screens */
+            box-sizing: border-box;
+            padding: 15px 30px;
             width: 100%;
-            max-width: 300px; /* Ensure buttons are not too wide */
+            max-width: 360px;
             margin: 0 auto; /* Center align the button */
             background-color: #4a4a4a;
             border-radius: 25px; /* Rounded corners */
@@ -82,8 +84,35 @@
             font-size: 20px; /* Adjusted font size */
             transition: background-color 0.3s;
         }
-        .links a:hover {
-            background-color: #5c5c5c;
+        @media (hover: hover) {
+            .links a.donate:hover {
+                background-color: #168044;
+            }
+            .links a.discord:hover {
+                background-color: #5865f2;
+            }
+            .links a.twitch:hover {
+                background-color: #9146ff;
+            }
+            .links a.youtube:hover {
+                background-color: #c90000;
+            }
+            .links a.tiktok:hover {
+                background-image: linear-gradient(120deg, #087b80, #b91e45);
+                color: white;
+            }
+            .links a.github:hover {
+                background-color: #181717;
+            }
+        }
+        .links a:focus-visible {
+            outline: 2px solid #e0e0e0;
+            outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .links a {
+                transition: none;
+            }
         }
         .footer {
             margin-top: auto;
@@ -101,7 +130,8 @@
             }
             .links a {
                 font-size: 18px; /* Smaller font size for mobile */
-                padding: 12px 25px; /* Adjusted padding for mobile */
+                max-width: 350px;
+                padding: 12px 25px;
             }
         }
     </style>
@@ -112,11 +142,12 @@
         <div class="username">@theabsolutepsychopath</div>
         <div class="description">i make content for people</div>
         <ul class="links">
-            <li><a href="https://discord.gg/3n6HVXk48T">Discord</a></li>
-            <li><a href="https://www.twitch.tv/absolutepsychopath">Twitch</a></li>
-            <li><a href="https://www.youtube.com/@theabsolutepsychopath">YouTube</a></li>
-            <li><a href="https://www.tiktok.com/@theabsolutepsychopath">TikTok</a></li>
-            <li><a href="https://github.com/theabsolutepsychopath">Github</a></li>
+            <li><a class="donate" href="https://paypal.me/fyspic" target="_blank" rel="noopener noreferrer">Donate</a></li>
+            <li><a class="discord" href="https://discord.gg/3n6HVXk48T">Discord</a></li>
+            <li><a class="twitch" href="https://www.twitch.tv/absolutepsychopath">Twitch</a></li>
+            <li><a class="youtube" href="https://www.youtube.com/@theabsolutepsychopath">YouTube</a></li>
+            <li><a class="tiktok" href="https://www.tiktok.com/@theabsolutepsychopath">TikTok</a></li>
+            <li><a class="github" href="https://github.com/theabsolutepsychopath">GitHub</a></li>
         </ul>
     </div>
     <div class="footer">thanks for visiting my page</div>
