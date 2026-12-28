@@ -152,6 +152,48 @@
             font-size: 18px;
         }
 
+        /* Only shown in TikTok's in-app browser. */
+        .tiktok-browser-notice[hidden] {
+            display: none;
+        }
+        .tiktok-browser-open {
+            padding-top: 0;
+        }
+        .tiktok-browser-notice:not([hidden]) {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: calc(10px + env(safe-area-inset-top, 0px))
+                     calc(14px + env(safe-area-inset-right, 0px))
+                     10px
+                     calc(14px + env(safe-area-inset-left, 0px));
+            margin-bottom: 22px;
+            background: rgba(25, 19, 45, 0.94);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+            color: white;
+            font-size: 17px;
+            line-height: 1.25;
+            text-align: left;
+        }
+        .tiktok-browser-notice-arrow {
+            flex: 0 0 24px;
+            margin-left: auto;
+            font-family: Arial, sans-serif;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 1;
+            text-align: center;
+        }
+
+        /* Soften text shadows on smaller screens and touch-only devices. */
+        @media (max-width: 600px), (hover: none) and (pointer: coarse) {
+            .username, .description, .footer {
+                text-shadow: 0 1px 2px rgba(12, 8, 26, 0.38);
+            }
+        }
+
         /* Media queries for responsive design */
         @media (max-width: 600px) {
             .username {
@@ -169,6 +211,22 @@
     </style>
 </head>
 <body>
+    <aside class="tiktok-browser-notice" id="tiktok-browser-notice" aria-label="TikTok browser instructions" hidden>
+        <span>Tap the three dots (•••) in the top-right corner, then select "Open in browser" to use the links.</span>
+        <span class="tiktok-browser-notice-arrow" aria-hidden="true">↑</span>
+    </aside>
+    <script>
+        // Match app-specific markers; generic WebView or mobile Safari
+        // markers do not, by themselves, identify TikTok.
+        (function () {
+            var userAgent = navigator.userAgent || "";
+            var isTikTok = /TikTok|musical_ly|com\.zhiliaoapp\.musically|com\.ss\.android\.ugc\.trill|trill\/\d/i.test(userAgent);
+            if (isTikTok) {
+                document.body.classList.add("tiktok-browser-open");
+                document.getElementById("tiktok-browser-notice").hidden = false;
+            }
+        })();
+    </script>
     <div class="container">
         <div class="profile-pic"></div>
         <div class="username">@theabsolutepsychopath</div>
